@@ -18,6 +18,9 @@ class QuerySet:
         self._fetch_all()
         return iter(self._result_cache)
 
+    def __len__(self):
+        self._fetch_all()
+        return len(self._result_cache)
 
     def __getitem__(self, k):
         """Retrieve an item or slice from the set of results."""
@@ -134,12 +137,12 @@ class QuerySet:
             return clone._result_cache[0]
         if not num:
             raise Exception(
-                "%s matching query does not exist." % self.collection
+                "%s matching query does not exist." % self.collection.name
             )
         raise Exception(
             "get() returned more than one %s -- it returned %s!"
             % (
-                self.collection,
+                self.collection.name,
                 num if not limit or num < limit else "more than %s" % (limit - 1),
             )
         )

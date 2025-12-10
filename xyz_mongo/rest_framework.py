@@ -7,7 +7,7 @@ from django.dispatch import Signal
 from rest_framework.pagination import PageNumberPagination
 from rest_framework import permissions, exceptions
 from rest_framework import viewsets, response, serializers, fields
-
+from django_filters.rest_framework.backends import DjangoFilterBackend
 
 class MongoPaginator(Paginator):
 

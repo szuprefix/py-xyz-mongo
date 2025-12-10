@@ -1,3 +1,4 @@
+from .store import Store
 
 class Schema(Store):
     name = 'XYZ_STORE_SCHEMA'
