@@ -5,7 +5,7 @@ import sys
 
 setup(
     name="xyz-mongo",
-    version="0.5.0",
+    version="0.0.1",
     author="szuprefix",
     author_email="szuprefix@126.com",
     description="mongo utils",

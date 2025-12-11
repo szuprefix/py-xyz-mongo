@@ -31,7 +31,7 @@ def infer_field_type(value):
         return DynamicField()  # 兜底
 
 
-def reflect_mongo_document(collection_name: str, db_alias='default', sample_size=10):
+def reflect_mongo_document(collection_name: str, db_alias='default', sample_size=10, id_field=True):
     """
     动态生成 MongoEngine Document 类，基于 collection 中的样本文档
     """
@@ -58,7 +58,10 @@ def reflect_mongo_document(collection_name: str, db_alias='default', sample_size
     attrs = {}
     for key, value in all_fields.items():
         attrs[key] = infer_field_type(value)
+    if id_field:
+        attrs['id'] = StringField(required=True, unique=True)
 
+    print(attrs)
     # 创建动态类
     dynamic_class = type(
         collection_name.capitalize(),
