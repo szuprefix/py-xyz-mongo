@@ -54,7 +54,9 @@
 
 也可以在初始化 `Store` 时覆盖：
 
-`store = Store(     name='users',     host='localhost',     port=27017,     db='test' )`
+```python
+store = Store(     name='users',     host='localhost',     port=27017,     db='test' )
+```
 
 ---
 
@@ -66,7 +68,13 @@
 
 ### 定义一个 Store
 
-`class UserStore(Store):     name = 'users'     search_fields = ['username', 'email']     ordering = ('-created_at',)      field_types = {         int: ['age'],         float: ['score']     }`
+```python
+class UserStore(Store):     
+    name = 'users'     
+    search_fields = ['username', 'email']     
+    ordering = ('-created_at',)      
+    field_types = {         int: ['age'],         float: ['score']     }
+```
 
 ---
 
@@ -74,17 +82,23 @@
 
 ### 获取单条数据
 
-`user = store.get({'username': 'denis'}) user = store.get('64e3a9f0f9...')`
+```python
+user = store.get({'username': 'denis'}) user = store.get('64e3a9f0f9...')
+```
 
 ### 获取或创建
 
-`user = store.get_or_create(     {'username': 'denis'},     defaults={'age': 30} )`
+```python
+user = store.get_or_create(     {'username': 'denis'},     defaults={'age': 30} )
+```
 
 ---
 
 ### 查询（find）
 
-`qs = store.find(     filter={'age__gte': 18},     projection=['username', 'age'],     limit=10 )  for u in qs:     print(u)  qs.count()`
+```python
+qs = store.find(     filter={'age__gte': 18},     projection=['username', 'age'],     limit=10 )  for u in qs:     print(u)  qs.count()
+```
 
 支持：
 
@@ -97,7 +111,9 @@
 
 ### 搜索（search）
 
-`store.search({'q': 'denis'})`
+```python
+store.search({'q': 'denis'})
+```
 
 会结合 `search_fields` 进行模糊 / 全文搜索（取决于 normalize 实现）。
 
@@ -105,7 +121,9 @@
 
 ### 随机查询
 
-`store.random_get({}) store.random_find({}, count=5)`
+```python
+store.random_get({}) store.random_find({}, count=5)
+```
 
 基于 MongoDB `$sample`。
 
@@ -115,17 +133,25 @@
 
 ### Upsert（单条）
 
-`store.upsert(     {'username': 'denis'},     {'age': 31, 'score': 99.5} )`
+```python
+store.upsert(     {'username': 'denis'},     {'age': 31, 'score': 99.5} )
+```
 
 ### 批量 Upsert
 
-`store.batch_upsert(     data_list,     key='id',     preset=lambda d, i: {**d, 'index': i} )`
+```python
+store.batch_upsert(     data_list,     key='id',     preset=lambda d, i: {**d, 'index': i} )
+```
 
 ---
 
 ### 更新 / 自增 / 集合操作
 
-`store.update({'status': 'active'}, {'flag': True}) store.inc({'status': 'active'}, {'count': 1}) store.add_to_set({'tags': 'python'}, {'tags': 'mongo'})`
+```python
+store.update({'status': 'active'}, {'flag': True}) 
+store.inc({'status': 'active'}, {'count': 1}) 
+store.add_to_set({'tags': 'python'}, {'tags': 'mongo'})
+```
 
 ---
 
@@ -133,15 +159,24 @@
 
 ### 计数
 
-`store.count() store.count({'status': 'active'}) store.count(distinct='user_id')`
+```python
+store.count() 
+store.count({'status': 'active'}) 
+store.count(distinct='user_id')
+```
 
 ### 求和
 
-`store.sum('amount', {'status': 'paid'})`
+```python
+store.sum('amount', {'status': 'paid'})
+```
 
 ### 分组统计
 
-`store.group_by('status') store.count_by('status')`
+```python
+store.group_by('status') 
+store.count_by('status')
+```
 
 支持：
 
@@ -169,7 +204,9 @@
 
 ### 字段类型映射
 
-`field_types = {     int: ['age'],     float: ['score'], }`
+```python
+field_types = {     int: ['age'],     float: ['score'], }
+```
 
 在过滤、写入时会自动做类型转换。
 
@@ -179,7 +216,9 @@
 
 所有查询条件都会经过：
 
-`normalize_filter_condition(data, field_type_map, fields, search_fields)`
+```python
+normalize_filter_condition(data, field_type_map, fields, search_fields)
+```
 
 支持：
 
@@ -194,7 +233,10 @@
 
 ## QuerySet 支持
 
-`qs = store.query_set() qs.filter(age__gte=18).order_by('-age')`
+```python
+qs = store.query_set() 
+qs.filter(age__gte=18).order_by('-age')
+```
 
 `QuerySet` 封装用于构建更链式、可组合的查询（适合 DRF / API 层）。
 
@@ -202,7 +244,10 @@
 
 ## 外键解析（可选）
 
-`foreign_keys = {     'user_id': 'users' }  store.eval_foreign_keys(doc)`
+```python
+foreign_keys = {     'user_id': 'users' }  
+store.eval_foreign_keys(doc)
+```
 
 用于将 Mongo 中的 id 映射为对应集合对象。
 
