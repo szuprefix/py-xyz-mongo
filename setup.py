@@ -5,11 +5,12 @@ import sys
 
 setup(
     name="xyz-mongo",
-    version="0.0.1",
+    version="0.0.2",
     author="szuprefix",
     author_email="szuprefix@126.com",
     description="mongo utils",
-    long_description=open("README.rst").read(),
+    long_description=open("README.md").read(),
+    long_description_content_type="text/markdown",
     license="MIT",
     url="https://github.com/szuprefix/py-xyz-mongo",
     packages=find_packages(exclude=['tests.*', 'tests', 'testproject', 'example.*', 'example']),

@@ -1,6 +1,6 @@
 from mongoengine import *
 from mongoengine.fields import *
-from .config import DB, SERVER
+from ..config import DB, SERVER
 import datetime
 register_connection('default', db=DB, host=SERVER)
 

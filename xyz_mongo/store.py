@@ -2,6 +2,7 @@
 from .lookup import normalize_filter_condition
 from .config import SERVER, DB, TIMEOUT
 from .utils import loadMongoDB, filed_type_func, all_fields_type_func
+from .query import QuerySet
 from functools import cached_property
 
 class Store(object):
@@ -212,3 +213,5 @@ class Store(object):
         ps = [{'$set': {k:{f'${v}': f'${k}'}}} for k, v in type_map.items()]
         return self.collection.update_many(cond, ps)
 
+    def query_set(self):
+        return QuerySet(self.collection)

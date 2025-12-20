@@ -1,6 +1,5 @@
 from copy import deepcopy
 from .lookup import normalize_filter_condition
-from django.db.models.query import QuerySet
 
 MAX_GET_RESULTS = 21
 
